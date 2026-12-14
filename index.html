@@ -1,48 +1,721 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Valentine's Day, Mom!</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            background-color: #ffe6e6;
-            padding: 20px;
-        }
-        .card {
-            background-color: white;
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
-            display: inline-block;
-            margin-top: 50px;
-        }
-        h1 {
-            color: #ff4d4d;
-        }
-        p {
-            font-size: 18px;
-            color: #333;
-        }
-        .heart {
-            color: red;
-            font-size: 50px;
-            animation: heartbeat 1s infinite;
-        }
-        @keyframes heartbeat {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-            100% { transform: scale(1); }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lunara ♡</title>
+
+<style>
+
+/* BASIC */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 50% 40%,
+        #d9c5ff 0%,
+        #b99bea 45%,
+        #9272d1 100%);
+
+    font-family: Arial, sans-serif;
+    position: relative;
+}
+
+
+/* MAIN CENTER */
+
+.main {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 20;
+}
+
+.title {
+    color: white;
+
+    font-family:
+        "Brush Script MT",
+        "Segoe Script",
+        "Lucida Handwriting",
+        cursive;
+
+    font-size: clamp(34px, 7vw, 62px);
+    font-weight: 400;
+    letter-spacing: 2px;
+
+    text-shadow: 0 2px 8px rgba(0,0,0,0.12);
+
+    animation: gentle 3s ease-in-out infinite;
+}
+
+@keyframes gentle {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+
+/* CLICK HERE */
+
+.click {
+    display: inline-block;
+    margin-top: 3px;
+
+    color: rgba(255,255,255,0.95);
+
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.click:hover {
+    transform: scale(1.08);
+    color: #fff;
+
+    text-shadow:
+        0 0 10px rgba(255,255,255,0.8);
+}
+
+
+/* FLOATING TULIPS */
+
+.floating-tulip {
+    position: absolute;
+    font-size: 35px;
+    z-index: 5;
+
+    animation: tulipFloat 4s ease-in-out infinite;
+}
+
+.t1 { left: 7%; top: 12%; }
+.t2 { right: 9%; top: 18%; }
+.t3 { left: 13%; bottom: 23%; }
+.t4 { right: 12%; bottom: 20%; }
+.t5 { left: 43%; top: 7%; }
+.t6 { right: 34%; bottom: 8%; }
+.t7 { left: 3%; top: 48%; }
+.t8 { right: 3%; top: 50%; }
+
+@keyframes tulipFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-13px) rotate(7deg);
+    }
+}
+
+
+/* STANDING TULIPS */
+
+.standing {
+    position: absolute;
+    bottom: 5px;
+    z-index: 6;
+
+    font-size: 48px;
+
+    animation: flowerSway 4s ease-in-out infinite;
+}
+
+.stand1 { left: 5%; }
+.stand2 { left: 24%; font-size: 37px; }
+.stand3 { right: 23%; font-size: 40px; }
+.stand4 { right: 5%; font-size: 45px; }
+
+@keyframes flowerSway {
+    0%, 100% {
+        transform: rotate(-3deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+
+/* SMALL MOONS */
+
+.moon {
+    position: absolute;
+    color: #fff4c7;
+
+    font-size: 24px;
+    opacity: .85;
+
+    z-index: 4;
+
+    text-shadow:
+        0 0 12px rgba(255,255,255,.7);
+
+    animation: moonGlow 3s ease-in-out infinite;
+}
+
+.m1 { top: 16%; left: 28%; }
+.m2 { top: 30%; right: 15%; font-size: 18px; }
+.m3 { bottom: 30%; left: 29%; font-size: 20px; }
+.m4 { bottom: 15%; right: 30%; }
+.m5 { top: 55%; left: 8%; font-size: 17px; }
+.m6 { top: 8%; right: 35%; font-size: 16px; }
+.m7 { bottom: 38%; right: 8%; font-size: 19px; }
+.m8 { top: 42%; left: 40%; font-size: 15px; }
+
+@keyframes moonGlow {
+    0%, 100% {
+        opacity: .4;
+        transform: scale(.85);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+
+/* FALLING FLOWERS */
+
+.mini-flower {
+    position: absolute;
+    font-size: 15px;
+
+    animation: miniFall linear infinite;
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+@keyframes miniFall {
+    from {
+        transform: translateY(-50px) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(110vh) rotate(540deg);
+    }
+}
+
+
+/* SPARKLES */
+
+.sparkle {
+    position: absolute;
+    color: white;
+
+    font-size: 18px;
+    opacity: .75;
+
+    animation: sparkle 2s ease-in-out infinite;
+    z-index: 3;
+}
+
+.s1 { top: 22%; left: 25%; }
+.s2 { top: 34%; right: 22%; }
+.s3 { bottom: 31%; left: 34%; }
+.s4 { bottom: 18%; right: 33%; }
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: .25;
+        transform: scale(.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+
+/* POPUP BACKGROUND */
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(83, 53, 135, 0.28);
+
+    backdrop-filter: blur(3px);
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 100;
+}
+
+
+/* POPUP BOX */
+
+.popup {
+    position: relative;
+
+    width: min(82vw, 390px);
+    height: min(65vh, 420px);
+
+    background: rgba(255,255,255,0.96);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.2);
+
+    overflow: hidden;
+
+    border: 2px solid rgba(255,255,255,.8);
+
+    animation: popupOpen .35s ease-out;
+}
+
+@keyframes popupOpen {
+    from {
+        opacity: 0;
+        transform: scale(.75);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* CLOSE BUTTON */
+
+.close {
+    position: absolute;
+
+    top: 10px;
+    right: 14px;
+
+    width: 30px;
+    height: 30px;
+
+    border: none;
+
+    background: rgba(165,130,220,.12);
+
+    color: #9b79cf;
+
+    border-radius: 50%;
+
+    font-size: 20px;
+    line-height: 30px;
+
+    cursor: pointer;
+    z-index: 200;
+
+    transition: .2s;
+}
+
+.close:hover {
+    background: #9b79cf;
+    color: white;
+    transform: rotate(90deg);
+}
+
+
+/* PRETTY MESSAGE RAIN */
+
+.love-rain {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.love-message {
+    position: absolute;
+    top: -30px;
+
+    white-space: nowrap;
+
+    font-family: "Trebuchet MS", sans-serif;
+
+    font-size: 11px;
+    color: #a991d1;
+
+    opacity: .9;
+
+    animation: loveFall linear forwards;
+}
+
+@keyframes loveFall {
+    from {
+        transform: translateY(-40px) rotate(-8deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: .9;
+    }
+
+    to {
+        transform: translateY(470px) rotate(8deg);
+        opacity: 0;
+    }
+}
+
+
+/* POPUP DECORATION */
+
+.popup-title {
+    position: absolute;
+
+    bottom: 18px;
+
+    left: 0;
+    right: 0;
+
+    text-align: center;
+
+    color: #a991d1;
+
+    font-family:
+        "Brush Script MT",
+        "Segoe Script",
+        cursive;
+
+    font-size: 24px;
+    opacity: .8;
+
+    pointer-events: none;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .title {
+        font-size: 42px;
+    }
+
+    .click {
+        font-size: 12px;
+    }
+
+    .standing {
+        transform: scale(.7);
+    }
+
+    .stand2,
+    .stand3 {
+        display: none;
+    }
+
+    .popup {
+        width: 84vw;
+        height: 60vh;
+    }
+}
+
+</style>
 </head>
+
 <body>
-    <div class="card">
-        <h1>Happy Valentine's Day, Mama Marnelli! <span class="heart">❤✨</span></h1>
-        <p>Thank you for your love, care, and everything you do for me. You are my greatest blessing and my forever Valentine. I love you so much! ❤️</p>
-        <p>— Your Loving son</p>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+    <div class="title">
+        Lunara
     </div>
+
+    <div class="click" onclick="openPopup()">
+        click here
+    </div>
+
+</div>
+
+
+<!-- FLOATING TULIPS -->
+
+<div class="floating-tulip t1">🌷</div>
+<div class="floating-tulip t2">🌷</div>
+<div class="floating-tulip t3">🌷</div>
+<div class="floating-tulip t4">🌷</div>
+<div class="floating-tulip t5">🌷</div>
+<div class="floating-tulip t6">🌷</div>
+<div class="floating-tulip t7">🌷</div>
+<div class="floating-tulip t8">🌷</div>
+
+
+<!-- STANDING TULIPS -->
+
+<div class="standing stand1">🌷</div>
+<div class="standing stand2">🌷</div>
+<div class="standing stand3">🌷</div>
+<div class="standing stand4">🌷</div>
+
+
+<!-- SMALL MOONS -->
+
+<div class="moon m1">☾</div>
+<div class="moon m2">☽</div>
+<div class="moon m3">☾</div>
+<div class="moon m4">☽</div>
+<div class="moon m5">☾</div>
+<div class="moon m6">☽</div>
+<div class="moon m7">☾</div>
+<div class="moon m8">☽</div>
+
+
+<!-- SPARKLES -->
+
+<div class="sparkle s1">✦</div>
+<div class="sparkle s2">✧</div>
+<div class="sparkle s3">✦</div>
+<div class="sparkle s4">✧</div>
+
+
+<!-- FLOWER CONFETTI -->
+
+<script>
+
+const flowerSymbols = [
+    "🌷",
+    "✿",
+    "❀",
+    "🌸",
+    "🌼"
+];
+
+const flowerColors = [
+    "#ffffff",
+    "#ffd1df",
+    "#ffe88a",
+    "#e1ccff",
+    "#ffb997"
+];
+
+for (let i = 0; i < 35; i++) {
+
+    const flower = document.createElement("div");
+
+    flower.className = "mini-flower";
+
+    flower.innerText =
+        flowerSymbols[
+            Math.floor(Math.random() * flowerSymbols.length)
+        ];
+
+    flower.style.left = Math.random() * 100 + "vw";
+
+    flower.style.animationDuration =
+        (5 + Math.random() * 8) + "s";
+
+    flower.style.animationDelay =
+        (-Math.random() * 10) + "s";
+
+    document.body.appendChild(flower);
+}
+
+
+/* POPUP */
+
+let loveInterval = null;
+
+function openPopup() {
+
+    const overlay =
+        document.getElementById("popupOverlay");
+
+    overlay.style.display = "flex";
+
+    startLoveRain();
+}
+
+
+function closePopup() {
+
+    const overlay =
+        document.getElementById("popupOverlay");
+
+    overlay.style.display = "none";
+
+    const rain =
+        document.getElementById("loveRain");
+
+    rain.innerHTML = "";
+
+    clearInterval(loveInterval);
+
+    loveInterval = null;
+}
+
+
+/* PRETTY MESSAGES */
+
+const messages = [
+
+    "pretty",
+    "so pretty",
+    "pretty girl ♡",
+    "beautiful",
+    "lovely",
+    "gorgeous",
+    "cutie ♡",
+    "you're pretty",
+    "so lovely",
+    "a pretty soul",
+    "pretty pretty",
+    "sweet girl ♡",
+    "absolutely pretty",
+    "little sunshine",
+    "adorable ♡"
+
+];
+
+
+function createLoveMessage() {
+
+    const rain =
+        document.getElementById("loveRain");
+
+    const message =
+        document.createElement("div");
+
+    message.className = "love-message";
+
+    message.innerText =
+        messages[
+            Math.floor(Math.random() * messages.length)
+        ];
+
+    message.style.left =
+        Math.random() * 85 + "%";
+
+    message.style.animationDuration =
+        (3 + Math.random() * 3) + "s";
+
+    message.style.fontSize =
+        (9 + Math.random() * 5) + "px";
+
+
+    const colors = [
+        "#a991d1",
+        "#e59ab3",
+        "#c5a1ff",
+        "#91bce0",
+        "#d69acb"
+    ];
+
+    message.style.color =
+        colors[
+            Math.floor(Math.random() * colors.length)
+        ];
+
+    rain.appendChild(message);
+
+    setTimeout(() => {
+        message.remove();
+    }, 6500);
+
+}
+
+
+/* START PRETTY RAIN */
+
+function startLoveRain() {
+
+    if (loveInterval !== null) {
+        return;
+    }
+
+    for (let i = 0; i < 12; i++) {
+
+        setTimeout(() => {
+            createLoveMessage();
+        }, i * 100);
+
+    }
+
+    loveInterval = setInterval(() => {
+        createLoveMessage();
+    }, 250);
+
+}
+
+
+/* CLOSE OUTSIDE POPUP */
+
+document
+    .getElementById("popupOverlay")
+    .addEventListener("click", function(event) {
+
+        if (event.target === this) {
+            closePopup();
+        }
+
+    });
+
+
+/* ESCAPE KEY */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closePopup();
+    }
+
+});
+
+</script>
+
+
+<!-- POPUP HTML -->
+
+<div class="popup-overlay" id="popupOverlay">
+
+    <div class="popup">
+
+        <button class="close" onclick="closePopup()">
+            ×
+        </button>
+
+        <div class="love-rain" id="loveRain">
+        </div>
+
+        <div class="popup-title">
+            ♡
+        </div>
+
+    </div>
+
+</div>
+
+
 </body>
-</html>
+    </html>
